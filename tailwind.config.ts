@@ -24,7 +24,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-leckerli)", "cursive"],
+        display: ["var(--font-display)", "var(--font-nunito)", "system-ui", "sans-serif"],
         sans: ["var(--font-nunito)", "system-ui", "sans-serif"],
         hand: ["var(--font-caveat)", "cursive"],
       },

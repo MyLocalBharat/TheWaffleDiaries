@@ -22,8 +22,22 @@ body {
   background-color: var(--color-light-cream);
   color: var(--color-chocolate);
   overflow-x: hidden;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.015em;
+}
+
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 @layer components {

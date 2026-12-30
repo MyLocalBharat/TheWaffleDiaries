@@ -1,24 +1,27 @@
 import type { MetadataRoute } from "next";
 import { PRODUCTS } from "@/data/products";
+import { SITE_CONFIG } from "@/data/links";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://wafflediaries.example";
+  const baseUrl = SITE_CONFIG.siteUrl;
   const lastModified = new Date();
 
-  const staticRoutes = [
-    { path: "", priority: 1.0, changeFrequency: "weekly" as const },
-    { path: "/menu", priority: 0.9, changeFrequency: "daily" as const },
-    { path: "/build-your-waffle", priority: 0.9, changeFrequency: "weekly" as const },
-    { path: "/explore", priority: 0.8, changeFrequency: "weekly" as const },
-    { path: "/about", priority: 0.7, changeFrequency: "monthly" as const },
-    { path: "/contact", priority: 0.7, changeFrequency: "monthly" as const },
-    { path: "/faq", priority: 0.7, changeFrequency: "monthly" as const },
-    { path: "/coming-soon", priority: 0.6, changeFrequency: "monthly" as const },
-    { path: "/cart", priority: 0.4, changeFrequency: "monthly" as const },
-    { path: "/checkout", priority: 0.4, changeFrequency: "monthly" as const },
-    { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
-    { path: "/terms", priority: 0.3, changeFrequency: "yearly" as const },
-    { path: "/refunds", priority: 0.3, changeFrequency: "yearly" as const },
+  const staticRoutes: {
+    path: string;
+    priority: number;
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  }[] = [
+    { path: "", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/menu", priority: 0.9, changeFrequency: "daily" },
+    { path: "/build-your-waffle", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/explore", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/about", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/coming-soon", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/refunds", priority: 0.3, changeFrequency: "yearly" },
   ];
 
   return [

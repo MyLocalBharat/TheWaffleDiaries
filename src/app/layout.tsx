@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Leckerli_One, Nunito, Caveat } from "next/font/google";
+import { Fredoka, Nunito, Caveat } from "next/font/google";
 import "./globals.css";
 import { ClientProviders } from "@/components/layout/ClientProviders";
 import { SITE_CONFIG } from "@/data/links";
 
-const leckerliOne = Leckerli_One({
-  weight: "400",
+const fredoka = Fredoka({
   subsets: ["latin"],
-  variable: "--font-leckerli",
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -25,7 +25,9 @@ const caveat = Caveat({
   display: "swap",
 });
 
-const SITE_URL = "https://wafflediaries.example";
+const SITE_URL = SITE_CONFIG.siteUrl;
+const OG_IMAGE =
+  "https://images.unsplash.com/photo-1613483515012-8879be29b578?auto=format&fit=crop&w=1200&q=80";
 
 export const viewport: Viewport = {
   themeColor: "#552014",
@@ -36,47 +38,52 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "The Waffle Diaries | Freshly Made Waffles in Mumbai",
+    default: "The Waffle Diaries | Fresh Waffles Delivered in Mumbai Only",
     template: "%s | The Waffle Diaries",
   },
   description:
-    "Golden, crispy Belgian-style waffles, loaded chocolate creations, drinks and shareable dessert boxes in Mumbai. A Little Happiness in Every Bite.",
+    "Order freshly made golden Belgian waffles, loaded chocolate creations, drinks and shareable boxes — delivered exclusively in Mumbai. Build your own waffle and order easily on WhatsApp.",
   keywords: [
     "The Waffle Diaries",
-    "waffles Mumbai",
-    "Belgian waffles",
-    "chocolate waffle",
+    "waffles in Mumbai",
+    "waffle delivery Mumbai",
+    "Mumbai dessert cloud kitchen",
+    "Belgian waffles Mumbai",
+    "chocolate waffle Mumbai",
     "build your waffle",
-    "dessert cloud kitchen Mumbai",
-    "waffle boxes",
+    "waffle boxes Mumbai",
+    "late night desserts Mumbai",
   ],
+  authors: [{ name: SITE_CONFIG.brandName, url: SITE_URL }],
+  creator: SITE_CONFIG.brandName,
+  publisher: SITE_CONFIG.brandName,
+  category: "Food & Drink",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "The Waffle Diaries — A Little Happiness in Every Bite.",
+    title: "The Waffle Diaries — Fresh Waffles in Mumbai Only",
     description:
-      "Explore golden, crispy waffles layered with chocolate, crunch and fruity toppings. Customise your own waffle and order on WhatsApp.",
+      "Golden, crispy waffles layered with chocolate, crunch and fruity toppings. Delivered exclusively across Mumbai. A Little Happiness in Every Bite.",
     type: "website",
     locale: "en_IN",
     siteName: SITE_CONFIG.brandName,
     url: SITE_URL,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1613483515012-8879be29b578?auto=format&fit=crop&w=1200&q=80",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Golden Belgian waffle drizzled with rich chocolate from The Waffle Diaries",
+        alt: "Golden Belgian waffle drizzled with rich chocolate from The Waffle Diaries, Mumbai",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Waffle Diaries | Freshly Made Waffles in Mumbai",
-    description: "A Little Happiness in Every Bite. Explore our menu and build your own waffle.",
-    images: [
-      "https://images.unsplash.com/photo-1613483515012-8879be29b578?auto=format&fit=crop&w=1200&q=80",
-    ],
+    title: "The Waffle Diaries | Fresh Waffles in Mumbai",
+    description:
+      "A Little Happiness in Every Bite. Freshly baked waffles delivered in Mumbai only.",
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
@@ -86,6 +93,7 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 };
@@ -95,21 +103,39 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Honest brand JSON-LD (no invented ratings, reviews, phone or street address)
+  // Structured data scoped honestly to our Mumbai cloud kitchen
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "FoodEstablishment",
     name: SITE_CONFIG.brandName,
     slogan: SITE_CONFIG.tagline,
+    description:
+      "Mumbai-based cloud kitchen serving freshly prepared golden Belgian waffles, custom waffles, drinks and shareable boxes.",
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo/logo-horizontal.png`,
-    areaServed: "Mumbai, Maharashtra, India",
+    image: OG_IMAGE,
+    servesCuisine: ["Waffles", "Desserts", "Beverages"],
+    priceRange: "₹₹",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
+      addressCountry: "IN",
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Mumbai",
+      containedInPlace: {
+        "@type": "State",
+        name: "Maharashtra",
+      },
+    },
   };
 
   return (
     <html
       lang="en-IN"
-      className={`${leckerliOne.variable} ${nunito.variable} ${caveat.variable}`}
+      className={`${fredoka.variable} ${nunito.variable} ${caveat.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" />

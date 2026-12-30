@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, MessageCircle, ShoppingBag } from "lucide-react";
+import { ArrowLeft, MapPin, MessageCircle, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useStore } from "@/context/StoreContext";
 import { useUI } from "@/context/UIContext";
@@ -64,6 +64,7 @@ export default function CheckoutPage() {
     lines.push(`Phone: ${phone || "-"}`);
     lines.push(`Address: ${address || "-"}`);
     lines.push(`Area/Locality: ${area || "-"}`);
+    lines.push("City: Mumbai (Mumbai Delivery Only)");
     if (landmark.trim()) lines.push(`Landmark: ${landmark.trim()}`);
     if (instructions.trim()) lines.push(`Instructions: ${instructions.trim()}`);
     lines.push("");
@@ -164,6 +165,14 @@ export default function CheckoutPage() {
           noValidate
           className="diary-card space-y-4 p-6 lg:col-span-7"
         >
+          <div className="flex items-start gap-2.5 rounded-2xl border border-brand-orange/30 bg-brand-cream/70 px-4 py-3 text-xs font-bold text-chocolate">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange" />
+            <span>
+              Delivery is currently available in <strong>Mumbai only</strong>.
+              Please enter a Mumbai delivery address and locality below.
+            </span>
+          </div>
+
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label
