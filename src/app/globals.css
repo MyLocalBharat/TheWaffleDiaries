@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-chocolate: #552014;
+  --color-chocolate-deep: #3d160d;
+  --color-orange: #dd7d20;
+  --color-yellow: #f9ac37;
+  --color-cream: #fde2c5;
+  --color-light-cream: #fff4e6;
+  --color-tan: #e7b583;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-light-cream);
+  color: var(--color-chocolate);
+}
+
+body {
+  background-color: var(--color-light-cream);
+  color: var(--color-chocolate);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  /* Clean, calm card surface with crisp border and subtle shadow */
+  .diary-card {
+    @apply rounded-3xl border border-brand-tan/65 bg-white/90 shadow-soft;
+  }
+
+  /* Soft waffle-grid background texture (kept very subtle so UI stays calm) */
+  .bg-waffle-grid {
+    background-image:
+      linear-gradient(45deg, rgba(221, 125, 32, 0.045) 1px, transparent 1px),
+      linear-gradient(-45deg, rgba(221, 125, 32, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .diary-stamp {
+    border: 1.5px dashed #e7b583;
+  }
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #dd7d20;
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean horizontal scrolling without noisy scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE2C5"/>
+      <stop offset="100%" stop-color="#F9AC37"/>
+    </linearGradient>
+    <pattern id="wgrid" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="36" height="36" fill="none"/>
+      <path d="M 0 0 L 36 0 M 0 0 L 0 36" stroke="#552014" stroke-opacity="0.06" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#wgrid)"/>
+  <circle cx="690" cy="100" r="110" fill="#DD7D20" fill-opacity="0.12"/>
+  <circle cx="110" cy="520" r="130" fill="#552014" fill-opacity="0.05"/>
+  <g transform="translate(400, 225)">
+    <path d="M-92,48 L0,-76 L92,48 Z" fill="#F9AC37" stroke="#552014" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M-45,-12 L45,-12 M-64,18 L64,18 M-20,-46 L-20,46 M20,-46 L20,46" stroke="#DD7D20" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+    <path d="M-42,-20 Q-20,-55 0,-76 Q22,-54 44,-18 Q26,-2 14,-18 Q4,4 -10,-16 Q-24,2 -42,-20 Z" fill="#552014"/>
+    <circle cx="-12" cy="-50" r="5" fill="#FFF4E6" opacity="0.7"/>
+  </g>
+  <rect x="290" y="308" width="220" height="32" rx="16" fill="#552014" fill-opacity="0.08" stroke="#E7B583" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="400" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#552014">HERO PHOTO SLOT</text>
+  <text x="400" y="388" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#552014">Hero Belgian Waffle</text>
+  <text x="400" y="426" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#6E2E1F">Golden crispy waffle with chocolate drizzle</text>
+  <rect x="130" y="468" width="540" height="42" rx="10" fill="#FFF4E6" stroke="#E7B583" stroke-width="1.5"/>
+  <text x="400" y="494" text-anchor="middle" font-family="monospace" font-size="14" fill="#552014" opacity="0.85">Replace: public/images/hero/hero-waffle.jpg</text>
+</svg>
