@@ -38,21 +38,20 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "The Waffle Diaries | Fresh Waffles Delivered in Mumbai Only",
+    default: "The Waffle Diaries | A Little Happiness in Every Bite",
     template: "%s | The Waffle Diaries",
   },
   description:
-    "Order freshly made golden Belgian waffles, loaded chocolate creations, drinks and shareable boxes — delivered exclusively in Mumbai. Build your own waffle and order easily on WhatsApp.",
+    "Discover golden, crispy Belgian waffles, loaded chocolate creations, drinks, and shareable dessert boxes from The Waffle Diaries. Customise your waffle and order easily on WhatsApp.",
   keywords: [
     "The Waffle Diaries",
-    "waffles in Mumbai",
-    "waffle delivery Mumbai",
-    "Mumbai dessert cloud kitchen",
-    "Belgian waffles Mumbai",
-    "chocolate waffle Mumbai",
+    "waffles",
+    "Belgian waffles",
+    "chocolate waffle",
     "build your waffle",
-    "waffle boxes Mumbai",
-    "late night desserts Mumbai",
+    "waffle boxes",
+    "dessert brand",
+    "fresh waffles",
   ],
   authors: [{ name: SITE_CONFIG.brandName, url: SITE_URL }],
   creator: SITE_CONFIG.brandName,
@@ -62,9 +61,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "The Waffle Diaries — Fresh Waffles in Mumbai Only",
+    title: "The Waffle Diaries: A Little Happiness in Every Bite",
     description:
-      "Golden, crispy waffles layered with chocolate, crunch and fruity toppings. Delivered exclusively across Mumbai. A Little Happiness in Every Bite.",
+      "Golden, crispy waffles layered with chocolate, crunch, and fruity toppings. Build your own waffle and order easily on WhatsApp.",
     type: "website",
     locale: "en_IN",
     siteName: SITE_CONFIG.brandName,
@@ -74,15 +73,15 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Golden Belgian waffle drizzled with rich chocolate from The Waffle Diaries, Mumbai",
+        alt: "Golden Belgian waffle drizzled with rich chocolate from The Waffle Diaries",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Waffle Diaries | Fresh Waffles in Mumbai",
+    title: "The Waffle Diaries | Freshly Made Waffles",
     description:
-      "A Little Happiness in Every Bite. Freshly baked waffles delivered in Mumbai only.",
+      "A Little Happiness in Every Bite. Explore our menu and build your own waffle.",
     images: [OG_IMAGE],
   },
   robots: {
@@ -103,33 +102,18 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Structured data scoped honestly to our Mumbai cloud kitchen
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FoodEstablishment",
     name: SITE_CONFIG.brandName,
     slogan: SITE_CONFIG.tagline,
     description:
-      "Mumbai-based cloud kitchen serving freshly prepared golden Belgian waffles, custom waffles, drinks and shareable boxes.",
+      "A dessert brand serving freshly prepared golden Belgian waffles, custom waffles, drinks, and shareable boxes.",
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo/logo-horizontal.png`,
     image: OG_IMAGE,
     servesCuisine: ["Waffles", "Desserts", "Beverages"],
     priceRange: "₹₹",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Mumbai",
-      addressRegion: "Maharashtra",
-      addressCountry: "IN",
-    },
-    areaServed: {
-      "@type": "City",
-      name: "Mumbai",
-      containedInPlace: {
-        "@type": "State",
-        name: "Maharashtra",
-      },
-    },
   };
 
   return (

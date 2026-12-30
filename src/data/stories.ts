@@ -14,8 +14,8 @@ export const DIARY_STORIES: DiaryStory[] = [
     imageAlt: "Close-up of a freshly made crisp golden waffle with syrup",
     isSampleContent: true,
     content: [
-      "A great waffle is all about contrast — a lightly golden, crisp exterior that gives way to a soft, warm centre.",
-      "From thoughtful batter resting to careful packaging, every step matters when a dessert travels from a cloud kitchen to your table.",
+      "A great waffle is all about contrast: a lightly golden, crisp exterior that gives way to a soft, warm centre.",
+      "From thoughtful batter resting to careful packaging, every step matters when a dessert travels fresh to your table.",
       "This is a sample editorial entry for The Waffle Diaries website preview. Replace it with your own kitchen notes and photography when ready.",
     ],
   },
@@ -42,7 +42,7 @@ export const DIARY_STORIES: DiaryStory[] = [
     slug: "favourite-waffle-combination",
     title: "Finding Your Favourite Waffle Combination",
     excerpt:
-      "Crunchy, creamy, fruity or classic — a playful guide to mixing bases, sauces and toppings.",
+      "Crunchy, creamy, fruity or classic. A playful guide to mixing bases, sauces, and toppings.",
     readTime: "3 min read",
     chapter: "Entry 03",
     image:
@@ -51,7 +51,7 @@ export const DIARY_STORIES: DiaryStory[] = [
     isSampleContent: true,
     content: [
       "Start with your mood: a classic vanilla base feels nostalgic and bright, while a double chocolate base brings richness.",
-      "Layer one hero sauce with one contrasting texture — like roasted nuts, Oreo crumbs or biscuit crunch — so every bite stays balanced.",
+      "Layer one hero sauce with one contrasting texture, like roasted nuts, Oreo crumbs, or biscuit crunch, so every bite stays balanced.",
       "Try mixing your own on the Build Your Waffle page and save a little happiness for later.",
     ],
   },

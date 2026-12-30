@@ -27,15 +27,10 @@ export function Footer() {
               {SITE_CONFIG.tagline}
             </p>
             <p className="text-sm leading-relaxed text-brand-cream/80">
-              {SITE_CONFIG.businessModel} · {SITE_CONFIG.market}
+              Freshly prepared waffles, drinks, and shareable dessert boxes.
             </p>
-            <div className="flex flex-wrap gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-yellow/40 bg-brand-yellow/10 px-3 py-1 text-xs font-bold text-brand-yellow">
-                <span>Delivery: {SITE_CONFIG.deliveryScope}</span>
-              </div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-brand-tan/30 bg-chocolate-deep/40 px-3 py-1 text-xs font-semibold text-brand-cream/80">
-                <span>FSSAI Lic. No.: {SITE_CONFIG.fssaiNumber}</span>
-              </div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand-tan/30 bg-chocolate-deep/40 px-3 py-1 text-xs font-semibold text-brand-cream/80">
+              <span>FSSAI Lic. No.: {SITE_CONFIG.fssaiNumber}</span>
             </div>
           </div>
 

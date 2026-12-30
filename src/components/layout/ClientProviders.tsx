@@ -6,6 +6,7 @@ import { StoreProvider } from "@/context/StoreContext";
 import { CartProvider } from "@/context/CartContext";
 import { UIProvider } from "@/context/UIContext";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
+import { PageLoader } from "@/components/layout/PageLoader";
 import { Navbar } from "@/components/navigation/Navbar";
 import { StickyCartBar } from "@/components/navigation/StickyCartBar";
 import { Footer } from "@/components/footer/Footer";
@@ -20,6 +21,7 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
         <CartProvider>
           <UIProvider>
             <div className="flex min-h-screen flex-col">
+              <PageLoader />
               <AnnouncementBar />
               <Navbar />
               <main className="flex-1">{children}</main>

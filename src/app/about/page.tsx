@@ -35,7 +35,7 @@ const PILLARS = [
   {
     chapter: "02",
     title: "Why Waffles",
-    text: "Golden pockets made to hold melted chocolate, biscuit crunch and creamy toppings — waffles are endlessly customisable and fun to share.",
+    text: "Golden pockets made to hold melted chocolate, biscuit crunch, and creamy toppings. Waffles are endlessly customisable and fun to share.",
     icon: Layers,
     accent: "bg-amber-100 text-amber-700",
   },
@@ -63,7 +63,7 @@ const PILLARS = [
   {
     chapter: "06",
     title: "Our Vision",
-    text: "Starting as a cloud kitchen in Mumbai, Maharashtra, our goal is to earn love one honest bite at a time and grow thoughtfully into a recognised Indian waffle brand.",
+    text: "Our goal is to earn love one honest bite at a time and grow thoughtfully into a beloved Indian waffle brand.",
     icon: Compass,
     accent: "bg-yellow-100 text-amber-800",
   },
@@ -77,8 +77,8 @@ const JOURNEY_STEPS = [
   },
   {
     step: "Chapter 02",
-    title: "The Kitchen",
-    desc: "Launching as a dedicated cloud kitchen focused on fresh batter, balanced crunch, and careful delivery packaging.",
+    title: "The Recipe",
+    desc: "Focused on fresh batter, balanced crunch, rich chocolate, and thoughtful packaging.",
   },
   {
     step: "Chapter 03",
@@ -88,7 +88,7 @@ const JOURNEY_STEPS = [
   {
     step: "Chapter 04",
     title: "Growing Together",
-    desc: "Expanding menus, seasonal boxes, and sweet memories across Mumbai and beyond.",
+    desc: "Expanding menus, seasonal boxes, and sweet memories with every new order.",
   },
 ];
 
@@ -117,9 +117,8 @@ export default function AboutPage() {
             </p>
 
             <p className="mt-4 max-w-xl text-base leading-relaxed text-chocolate-soft sm:text-lg">
-              {SITE_CONFIG.businessModel} preparing to launch in{" "}
-              {SITE_CONFIG.market}. Built around happiness, thoughtful flavour
-              combinations, and everyday affordability paired with a premium
+              Built around happiness, thoughtful flavour combinations, and
+              everyday affordability paired with a warm, premium dessert
               experience.
             </p>
 
@@ -127,11 +126,11 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-wrap gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-tan/70 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-chocolate shadow-sm">
                 <Store className="h-3.5 w-3.5 text-brand-orange" />
-                Cloud Kitchen
+                Dessert Brand
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-tan/70 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-chocolate shadow-sm">
                 <MapPin className="h-3.5 w-3.5 text-brand-orange" />
-                {SITE_CONFIG.market}
+                Made for Sharing
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-tan/70 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-chocolate shadow-sm">
                 <Sparkles className="h-3.5 w-3.5 text-brand-orange" />
@@ -198,12 +197,12 @@ export default function AboutPage() {
           <div className="diary-card relative overflow-hidden px-6 py-10 sm:px-12 sm:py-12">
             <Sparkles className="mx-auto h-6 w-6 text-brand-orange" />
             <p className="mt-4 font-display text-2xl leading-snug text-chocolate sm:text-3xl md:text-4xl">
-              &ldquo;Happiness doesn&apos;t need a big occasion — just a warm,
+              &ldquo;Happiness doesn&apos;t need a big occasion. Just a warm,
               crispy waffle, thoughtful toppings, and a moment worth
               sharing.&rdquo;
             </p>
             <p className="mt-4 font-hand text-2xl text-brand-orange">
-              — The Waffle Diaries
+              The Waffle Diaries
             </p>
           </div>
         </div>
